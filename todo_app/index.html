@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo App</title>
     <style>
-        .changed {
-        text-decoration: line-through;
-        color: gray;
-        background-color: #222;
-        }
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
     </style>
 </head>
 <body>
@@ -20,7 +20,7 @@
         function addTask(){
             const input = document.getElementById("taskInput")
             const text = input.value;
-            if(text === "") return;
+            if(text.trim === "") return;
 
             const li = document.createElement("li");
             li.innerText = text;
@@ -28,7 +28,8 @@
                 //li.style.textDecoration = "underlined";
                 //li.style.color = "pink";
                 //li.style.backgroundColor = "lightgreen";
-                li.classList.toggle("changed");
+                //li.classList.toggle("changed");
+                li.style.textDecoration = "line-through";
             };
 
             const btn = document.createElement("button");
@@ -42,6 +43,12 @@
 
             input.value = "";
         }
+
+        document.getElementById("taskInput").addEventListener("keypress", function(e){
+            if(e.key === "Enter"){
+                addTask();
+            }
+        });
     </script>
     
     
