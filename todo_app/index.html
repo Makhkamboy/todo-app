@@ -4,40 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo App</title>
-    <style>
-    body {
-      font-family: Arial;
-      text-align: center;
-      margin-top: 50px;
-    }
-    </style>
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <input type="text" id="taskInput" placeholder="Enter words">
-    <button onclick="addTask()">Add</button>
-    <ul id="taskList"></ul>
+    <div class="container">
+        <input type="text" id="taskInput" placeholder="Enter words">
+        <button onclick="addTask()">Add</button>
+        <ul id="taskList"></ul>
+    </div>
+    
     <script>
         function addTask(){
             const input = document.getElementById("taskInput")
             const text = input.value;
-            if(text.trim === "") return;
+            if(text.trim() === "") return;
 
             const li = document.createElement("li");
             li.innerText = text;
             li.onclick = function (){
+                li.classList.toggle("complited")
                 //li.style.textDecoration = "underlined";
                 //li.style.color = "pink";
                 //li.style.backgroundColor = "lightgreen";
                 //li.classList.toggle("changed");
-                li.style.textDecoration = "line-through";
+                //li.style.textDecoration = "line-through";
+    
             };
 
             const btn = document.createElement("button");
             btn.innerText = "❌";
             btn.style.marginLeft = "10px";
+
             btn.onclick = function () {
                 li.remove();
             };
+            
             li.appendChild(btn);
             document.getElementById("taskList").appendChild(li);
 
